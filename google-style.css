@@ -1,0 +1,174 @@
+/* =========================================================
+   Google Style layer for the Indus Capital site.
+   Loaded after styles.css. Changes structure only:
+   surfaces, shapes, elevation, components, spacing rhythm.
+   Logo, fonts, font sizes and the Indus colours are untouched.
+   ========================================================= */
+:root {
+  --gs-surface: #F7F6F2;          /* Indus Paper: page ground */
+  --gs-surface-lowest: #FFFFFF;   /* white cards on the ground */
+  --gs-r-sm: 8px;
+  --gs-r-md: 12px;
+  --gs-r-lg: 16px;
+  --gs-r-xl: 28px;
+  --gs-r-full: 9999px;
+  --gs-elev-1: 0 1px 2px rgba(20,26,38,.12), 0 1px 3px 1px rgba(20,26,38,.06);
+  --gs-elev-2: 0 1px 2px rgba(20,26,38,.12), 0 2px 6px 2px rgba(20,26,38,.07);
+  --gs-ease: cubic-bezier(.2, 0, 0, 1);
+}
+
+/* Page ground: one soft neutral surface, content in white containers */
+body { background: var(--gs-surface); }
+
+/* ---------- Top app bar ---------- */
+.nav { background: var(--gs-surface); border-bottom: 0; }
+.nav.is-compact { background: var(--ic-white); border-color: transparent; box-shadow: none; }
+.nav-links { gap: 4px; }
+.nav-links a:not(.btn) { padding: 10px 16px; border-radius: var(--gs-r-full); transition: background .1s var(--gs-ease); }
+.nav-links a:not(.btn)::after { display: none; }
+.nav-links a:not(.btn):hover { background: rgba(0,24,168,.06); }
+.nav-links a:not(.btn)[aria-current="page"] { background: var(--ic-blue-mist); }
+.nav-links .btn { margin-left: 12px; }
+@media (max-width: 1440px) { .nav-links a:not(.btn) { padding: 10px 10px; } .nav-links .btn { margin-left: 6px; } }
+
+/* ---------- Buttons: pills, soft elevation ---------- */
+.btn { border-radius: var(--gs-r-full); padding: 15px 28px; box-shadow: none; transition: background .1s var(--gs-ease), box-shadow .1s var(--gs-ease); }
+.btn-primary { box-shadow: none; }
+.btn-primary:hover { box-shadow: var(--gs-elev-1); }
+.btn-secondary { border-width: 1px; }
+.btn:hover .arr { transform: translateX(2px); }
+.textlink { border-bottom: 0; padding: 10px 16px; margin-left: -16px; border-radius: var(--gs-r-full); display: inline-flex; gap: .4em; }
+.textlink:hover { background: rgba(0,24,168,.06); }
+
+/* ---------- Eyebrow becomes a label chip ---------- */
+.eyebrow { background: var(--ic-green-mist); padding: 6px 14px; border-radius: var(--gs-r-full); line-height: 1.5; }
+
+/* ---------- Hero: a large rounded panel ---------- */
+.hero { padding: 16px 0 0; }
+.hero .hero-grid { background: var(--gs-surface-lowest); border-radius: var(--gs-r-xl); padding: clamp(40px, 6vw, 88px) clamp(32px, 5vw, 72px); max-width: calc(var(--ic-max-width) + 2 * var(--gutter)); }
+.hero-mark { background: var(--ic-blue-mist); border-radius: var(--gs-r-xl); padding: 48px; width: min(100%, 440px); }
+
+/* ---------- Sections: inset rounded surfaces instead of full-bleed bands ---------- */
+.section { padding: 16px 0; }
+.section > .wrap { background: var(--gs-surface-lowest); border-radius: var(--gs-r-xl); padding-top: clamp(48px, 6vw, 80px); padding-bottom: clamp(48px, 6vw, 80px); padding-left: clamp(28px, 4vw, 64px); padding-right: clamp(28px, 4vw, 64px); max-width: calc(var(--ic-max-width) + 2 * var(--gutter)); }
+.section.paper { background: transparent; }
+.section.paper > .wrap { background: var(--gs-surface-lowest); }
+
+/* ---------- Stats: three tonal tiles ---------- */
+.stats { border: 0; gap: 12px; }
+.stat, .stat + .stat { background: var(--ic-blue-mist); border: 0; border-radius: var(--gs-r-lg); padding: 24px; }
+
+/* ---------- Cards: filled, rounded, lift on hover ---------- */
+.card { background: var(--gs-surface); border: 0; border-radius: var(--gs-r-lg); transition: box-shadow .1s var(--gs-ease), background .1s var(--gs-ease); }
+.card:hover { border: 0; background: var(--gs-surface-lowest); box-shadow: var(--gs-elev-2); }
+.card .num { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; height: 32px; padding: 0 12px; width: auto; border-radius: var(--gs-r-full); background: var(--ic-blue-mist); color: var(--ic-indus-blue); letter-spacing: 0; margin-bottom: 16px; }
+
+/* ---------- Promises: a list of rounded rows ---------- */
+.promises { border: 0; display: grid; gap: 8px; }
+.promise { background: var(--gs-surface); border: 0; border-radius: var(--gs-r-lg); padding: 24px; align-items: start; }
+.promise::before { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: var(--gs-r-full); background: var(--ic-green-mist); color: var(--ic-indus-green); letter-spacing: 0; }
+
+/* ---------- The model panel ---------- */
+.panel { border-radius: var(--gs-r-xl); }
+
+/* ---------- Investors ---------- */
+.logo-strip li { border: 0; background: var(--gs-surface); border-radius: var(--gs-r-lg); }
+.face-row img { border-color: var(--gs-surface-lowest); }
+.introduce { border-left: 0; border-radius: var(--gs-r-lg); padding: 18px 24px; }
+
+/* ---------- Criteria facts: tonal tiles ---------- */
+.facts { gap: 8px; }
+.fact { border-radius: var(--gs-r-lg); }
+
+/* ---------- Process strip: a stepper ---------- */
+.steps-strip { gap: 8px; }
+.steps-strip li, .steps-strip li.in { border-top: 0; background: var(--gs-surface); border-radius: var(--gs-r-lg); padding: 16px; }
+.steps-strip li::before { content: counter(s); display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--gs-r-full); background: var(--ic-indus-blue); color: #fff; letter-spacing: 0; margin-bottom: 12px; }
+
+/* ---------- Let's talk ---------- */
+.cta { background: transparent; padding: 16px 0 32px; overflow: visible; }
+.cta > .ghost { display: none; }
+.cta .cta-inner { background: var(--ic-blue-mist); border-radius: var(--gs-r-xl); padding: clamp(40px, 6vw, 80px) clamp(28px, 4vw, 64px); max-width: calc(var(--ic-max-width) + 2 * var(--gutter)); }
+.contact-card { border: 0; border-radius: var(--gs-r-xl); padding: 32px; box-shadow: var(--gs-elev-1); }
+.contact-card .line { border-top: 0; background: var(--gs-surface); border-radius: var(--gs-r-md); padding: 10px 14px; margin-top: 6px; }
+
+/* ---------- Footer ---------- */
+.footer { background: var(--gs-surface); border-top: 0; }
+.footer-base { border-top: 1px solid var(--ic-mist); }
+
+@media (prefers-reduced-motion: reduce) { .btn, .card, .nav-links a { transition: none; } }
+
+/* Stats as a list of tonal rows (numbers keep their size) */
+.stats { grid-template-columns: 1fr; gap: 8px; }
+.stat, .stat + .stat { display: grid; grid-template-columns: 210px minmax(0, 1fr); align-items: center; gap: 16px; padding: 20px 24px; }
+.stat b { margin-bottom: 0; }
+
+/* ===================== Inner pages ===================== */
+
+/* Page header: a rounded white panel like the Home hero */
+.page-hero { border-bottom: 0; padding: 16px 0; overflow: visible; }
+.page-hero > .wrap { background: var(--gs-surface-lowest); border-radius: var(--gs-r-xl); padding: clamp(40px, 6vw, 80px) clamp(28px, 4vw, 64px); max-width: calc(var(--ic-max-width) + 2 * var(--gutter)); overflow: hidden; }
+.page-hero > .ghost { display: none; }
+
+/* Containers that were thin outlined boxes become filled, rounded tiles */
+.numbered li, .plan-grid li, .firm, .backer, .res-list a { border: 0; background: var(--gs-surface); border-radius: var(--gs-r-lg); }
+.res-list a { transition: box-shadow .1s var(--gs-ease), background .1s var(--gs-ease); }
+.res-list a:hover { border: 0; transform: none; background: var(--gs-surface-lowest); box-shadow: var(--gs-elev-2); }
+.numbers-row div { border-radius: var(--gs-r-lg); background: var(--ic-blue-mist); }
+.people { border-top: 0; padding-top: 0; }
+.numbered li::before { border-radius: var(--gs-r-full); }
+
+/* Tick and cross lists: rounded rows instead of hairlines */
+.ticks { display: grid; gap: 8px; }
+.ticks li, .ticks li:first-child { border: 0; background: var(--gs-surface); border-radius: var(--gs-r-md); padding-top: 14px; padding-bottom: 14px; }
+.ticks li::before, .ticks li::after { margin-left: 14px; }
+.ticks li { padding-left: 48px; }
+
+/* Fact sheets (criteria, CV): rounded rows */
+.sheet { border-top: 0; row-gap: 8px; }
+.sheet dt, .sheet dd { border-bottom: 0; background: var(--gs-surface); }
+.sheet dt { border-radius: var(--gs-r-md) 0 0 var(--gs-r-md); padding-left: 20px; }
+.sheet dd { border-radius: 0 var(--gs-r-md) var(--gs-r-md) 0; padding-right: 20px; }
+
+/* FAQ: expandable rounded rows */
+.faq { border-top: 0; display: grid; gap: 8px; }
+.faq details { border-bottom: 0; background: var(--gs-surface); border-radius: var(--gs-r-lg); padding: 0 24px; transition: background .1s var(--gs-ease); }
+.faq details[open] { background: var(--ic-blue-mist); }
+.faq .answer { padding-right: 24px; }
+
+/* Process timeline: the step dots and their card rhythm */
+.step { background: var(--gs-surface); border-radius: var(--gs-r-lg); padding: 28px 28px 28px 96px; margin-bottom: 12px; }
+.step:last-child { padding-bottom: 28px; margin-bottom: 0; }
+.timeline::before, .timeline .fill { display: none; }
+.step .dot { left: 24px; top: 26px; }
+
+/* Comparison table */
+.compare-wrap { border: 0; border-radius: var(--gs-r-xl); background: var(--gs-surface); }
+.compare th, .compare td { border-bottom-color: var(--gs-surface-lowest); border-bottom-width: 2px; }
+.compare tbody th, .compare thead td { background: var(--gs-surface); }
+
+/* Photos */
+.portrait img, .gallery .frame { border-radius: var(--gs-r-xl); }
+.slot { border-radius: var(--gs-r-lg); }
+
+/* Contact form: Google-style outlined fields */
+.field input, .field textarea { border-color: var(--ic-slate); border-radius: 4px; padding: 16px; }
+.field input:focus, .field textarea:focus { border-color: var(--ic-indus-blue); box-shadow: inset 0 0 0 1px var(--ic-indus-blue); }
+.form-done, .form-error { border-radius: var(--gs-r-lg); }
+.assure { border-left: 0; background: var(--ic-green-mist); border-radius: var(--gs-r-lg); padding: 16px 20px; }
+
+/* Floating "Let's talk" on phones keeps its pill and gets level 3 elevation */
+.fab { box-shadow: 0 4px 8px 3px rgba(20,26,38,.15), 0 1px 3px rgba(20,26,38,.3); border-radius: var(--gs-r-full); }
+
+/* Phones: inset panels need slimmer side margins */
+@media (max-width: 680px) {
+  .section, .page-hero, .cta { padding-left: 0; padding-right: 0; }
+  .section > .wrap, .page-hero > .wrap, .cta .cta-inner, .hero .hero-grid { border-radius: var(--gs-r-lg); width: calc(100% - 16px); padding-left: 20px; padding-right: 20px; }
+  .stat, .stat + .stat { grid-template-columns: 1fr; gap: 6px; }
+  .hero-mark { display: none; }
+  .step { padding-left: 76px; }
+  .step .dot { left: 16px; }
+}
+
+/* About: the photo row sits in its own panel, centred like the others */
+.section > .wrap.gallery { margin: 16px auto 0; }
