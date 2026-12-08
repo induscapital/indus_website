@@ -2,7 +2,7 @@
 
 Website for Indus Capital, Sandip's search fund, live at https://induscapital.de. Anmol and Sandip both work on it, each with their own Claude Code.
 
-**This repo is PUBLIC, and everything pushed goes live within minutes.** Status, decisions, open items and anything internal live in the private repo `Anmol-Chorgasti/indus_notes`. Read its `STATUS.md` first.
+**This repo is PUBLIC, and everything pushed goes live within minutes.** Status, decisions, open items and anything internal live in the private repo `induscapital/indus_notes`. Read its `STATUS.md` first.
 
 ## Rules
 - Never put confidential or internal details in this repo: no investor terms, PPM details, consent notes, fact-check notes, raw material, personal data, or to-do notes, not even in HTML comments or commit messages. Those go in `indus_notes`.
