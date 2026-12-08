@@ -339,7 +339,7 @@ h3 { font-size: 1.08rem; line-height: 1.3; margin-bottom: .45em; color: var(--ic
 .step p:last-child { margin-bottom: 0; }
 
 /* Process overview strip (home) */
-.steps-strip { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; counter-reset: s; padding: 0; margin: 0 0 2rem; }
+.steps-strip { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; counter-reset: s; padding: 0; margin: 0 0 2rem; }
 .steps-strip li { list-style: none; counter-increment: s; border-top: 3px solid var(--ic-mist); padding-top: 14px; font-size: .88rem; line-height: 1.4; color: var(--ic-charcoal); font-weight: 500; transition: border-color .8s var(--ease); transition-delay: var(--d, 0s); }
 .steps-strip li.in { border-color: var(--ic-indus-green); }
 .steps-strip li::before { content: '0' counter(s); display: block; font-family: var(--ic-font-display); font-stretch: 125%; font-weight: 600; color: var(--ic-indus-blue); margin-bottom: 6px; font-size: .8rem; letter-spacing: .1em; }
@@ -579,7 +579,7 @@ p.todo, div.todo { display: block; padding: 14px 16px; }
   .promise p { grid-column: 2; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .footer-grid > :first-child { grid-column: 1 / -1; }
-  .steps-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 22px; }
+  .steps-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 22px; }
   .portrait { max-width: 420px; }
 }
 @media (max-width: 680px) {
@@ -600,3 +600,24 @@ p.todo, div.todo { display: block; padding: 14px 16px; }
   .btn-row .btn { width: 100%; justify-content: center; }
   .footer-grid { grid-template-columns: 1fr; }
 }
+
+/* ---------- Investor links (to each firm's own website) ---------- */
+.firm-link { display: inline-flex; align-items: center; height: 100%; transition: opacity .2s; }
+.firm-link:hover { opacity: .75; }
+.firm-name a.ext { color: inherit; text-decoration: none; }
+.firm-name a.ext::after { content: " ↗"; color: var(--ic-indus-green); font-weight: 500; opacity: 0; transition: opacity .2s; }
+.firm-name a.ext:hover { text-decoration: underline; text-underline-offset: 3px; }
+.firm-name a.ext:hover::after, .firm-link:hover + * { opacity: 1; }
+.firm:has(.firm-link:hover) .firm-name a.ext::after { opacity: 1; }
+.logo-strip li:has(> a) { padding: 0; }
+.logo-strip li > a { display: grid; place-items: center; width: 100%; height: 100%; padding: 14px; color: inherit; text-decoration: none; border-radius: inherit; }
+.logo-strip li:hover img { filter: none; opacity: 1; }
+.face-row a { display: block; }
+@media (hover: none) { .firm-name a.ext::after { opacity: 1; } }
+.firm-link img { height: 40px; width: auto; object-fit: contain; object-position: left center; }
+.firm-link, .logo-link, .firm-link .wordmark, .logo-link .wordmark { text-decoration: none; color: inherit; }
+.logo-dark, .logo-strip li:hover img.logo-dark { filter: brightness(0) !important; opacity: .85; }
+.logo-multiply { mix-blend-mode: multiply; }
+.wm-pinvest { font-family: Inter, system-ui, sans-serif; font-size: 1.45rem; letter-spacing: -.04em; font-weight: 300; color: #6b7a8c; text-transform: none; }
+.wm-pinvest b { font-weight: 600; color: var(--ic-ink); }
+.logo-strip .wm-pinvest { font-size: 1.6rem; }

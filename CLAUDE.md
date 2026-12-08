@@ -12,7 +12,7 @@ Website for Indus Capital, Sandip's search fund, live at https://induscapital.de
 - Sandip decides content and look. Suggest options; don't change agreed decisions without him.
 
 ## Tech
-- Static site: 10 pages (`index.html`, `about.html`, `criteria.html`, `process.html`, `why-me.html`, `faq.html`, `advisers.html`, `contact.html`, `impressum.html`, `resources.html`) plus `datenschutz.html`, sharing `styles.css`, `google-style.css` and `main.js`. German twins of all pages live in `de/` (same file names, paths prefixed `../`). Header and footer are repeated in every page: change them all together, and make every text change in both languages. No build step.
+- Static site: 9 pages (`index.html`, `about.html`, `why-me.html`, `criteria.html`, `process.html`, `faq.html`, `contact.html`, `impressum.html`, `resources.html`) plus `datenschutz.html`, sharing `styles.css`, `google-style.css` and `main.js`. German twins of all pages live in `de/` (same file names, paths prefixed `../`). Header and footer are repeated in every page: change them all together, and make every text change in both languages. No build step.
 - Hosting: GitHub Pages from `main` (custom domain in `CNAME`; `_config.yml` keeps the .md files off the site). Contact form: Forminit (see `main.js`).
 - Follow the brand kit: colours and fonts are the tokens at the top of `styles.css`; don't add new colours. Preview by opening `index.html` in a browser.
 - Images go in `assets/`. Raw material (`raw/`) is never committed.
