@@ -1,0 +1,5 @@
+# Cloudflare Pages config for induscapital.de
+# Build command (set once in the Cloudflare dashboard): sh build.sh
+# Only ./public is published; build.sh decides what goes into it.
+name = "indus-website"
+pages_build_output_dir = "./public"

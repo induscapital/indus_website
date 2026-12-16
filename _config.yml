@@ -2,3 +2,5 @@ exclude:
   - README.md
   - CLAUDE.md
   - raw
+  - build.sh
+  - wrangler.toml
